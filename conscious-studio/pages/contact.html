@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact The Conscious Studio — book a session, ask a question, or schedule a walkthrough." />
+  <title>Contact — The Conscious Studio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: flex-start;
+    }
+
+    .contact-info { position: sticky; top: 8rem; }
+    .contact-info .label { margin-bottom: 1rem; }
+    .contact-info h2 { font-size: clamp(2rem,3.5vw,3rem); margin-bottom: 1.5rem; line-height: 1.15; }
+    .contact-info > p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2.5rem; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .contact-detail {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--warm-grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text .detail-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-text .detail-value {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+    .contact-detail-text a { color: var(--text-dark); transition: color 0.3s; }
+    .contact-detail-text a:hover { color: var(--clay); }
+
+    .working-hours {
+      background: var(--warm-grey);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .working-hours h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+      font-weight: 500;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(44,42,39,0.06);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row span:last-child { color: var(--text-dark); font-weight: 500; }
+
+    .social-row {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      border: 1.5px solid var(--warm-grey);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--clay);
+      color: var(--clay);
+      transform: translateY(-2px);
+    }
+
+    /* Form */
+    .contact-form-wrapper {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 3.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-form-header { margin-bottom: 2.5rem; }
+    .contact-form-header h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .contact-form-header p { font-size: 0.88rem; color: var(--text-soft); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-select option { color: var(--text-dark); }
+
+    .submit-area { margin-top: 0.5rem; }
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      justify-content: center;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Map */
+    .map-section { background: var(--ivory); padding-top: 0; }
+
+    @media (max-width: 960px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info { position: static; }
+      .contact-form-wrapper { padding: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrapper { padding: 2rem 1.5rem; }
+      .social-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sets.html">Sets</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sets.html">Sets</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <div class="blob blob-beige" style="width:350px;height:350px;top:-80px;right:-60px;position:absolute;"></div>
+      <div class="container">
+        <p class="label fade-up">Get In Touch</p>
+        <h1 class="display-lg fade-up delay-1">Let's Create <em>Together</em></h1>
+        <p class="fade-up delay-2">Ready to book your session or have questions? We'd love to hear from you.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- Info Side -->
+          <div class="contact-info">
+            <p class="label fade-up">Studio Details</p>
+            <h2 class="fade-up delay-1">Find Us, <em>Reach</em> Us</h2>
+            <p class="fade-up delay-2">Visit our studio in person, send us a message, or call us directly — we're here to help make your next shoot exceptional.</p>
+
+            <div class="contact-details fade-up delay-3">
+              <div class="contact-detail">
+                <div class="contact-detail-icon">📍</div>
+                <div class="contact-detail-text">
+                  <div class="detail-label">Address</div>
+                  <div class="detail-value">Studio 4B, Mehrauli-Gurgaon Road<br>New Delhi – 110030, India</div>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-detail-icon">📞</div>
+                <div class="contact-detail-text">
+                  <div class="detail-label">Phone</div>
+                  <div class="detail-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-detail-icon">✉️</div>
+                <div class="contact-detail-text">
+                  <div class="detail-label">Email</div>
+                  <div class="detail-value"><a href="mailto:studio@theconscious.in">studio@theconscious.in</a></div>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-detail-icon">🕐</div>
+                <div class="contact-detail-text">
+                  <div class="detail-label">Response Time</div>
+                  <div class="detail-value">We reply within 24 hours</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="working-hours fade-up delay-4">
+              <h4>Working Hours</h4>
+              <div class="hours-row"><span>Monday – Friday</span><span>9:00 am – 7:00 pm</span></div>
+              <div class="hours-row"><span>Saturday</span><span>9:00 am – 5:00 pm</span></div>
+              <div class="hours-row"><span>Sunday</span><span>By Appointment</span></div>
+              <div class="hours-row"><span>After Hours</span><span>+₹1,000/hr surcharge</span></div>
+            </div>
+
+            <div class="social-row fade-up delay-4">
+              <a href="#" class="social-link">IG Instagram</a>
+              <a href="#" class="social-link">PI Pinterest</a>
+              <a href="#" class="social-link">YT YouTube</a>
+            </div>
+          </div>
+
+          <!-- Form Side -->
+          <div class="contact-form-wrapper fade-up delay-2">
+            <div class="contact-form-header">
+              <h3>Send an <em>Enquiry</em></h3>
+              <p>Fill in the details below and we'll be in touch to confirm your booking.</p>
+            </div>
+
+            <form class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="first-name">First Name</label>
+                  <input class="form-input" type="text" id="first-name" name="first_name" placeholder="Priya" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="last-name">Last Name</label>
+                  <input class="form-input" type="text" id="last-name" name="last_name" placeholder="Sharma" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@yourbrand.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 98000 00000" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="session-type">Session Type</label>
+                  <select class="form-select" id="session-type" name="session_type">
+                    <option value="">Select a type</option>
+                    <option>Fashion & Editorial</option>
+                    <option>Product Photography</option>
+                    <option>Ethnic & Festive</option>
+                    <option>Branding & Corporate</option>
+                    <option>Lifestyle & Social Media</option>
+                    <option>Podcast & Interview</option>
+                    <option>Video & Reels</option>
+                    <option>Ad Film & Campaign</option>
+                    <option>Other / Not Sure</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="package">Package</label>
+                  <select class="form-select" id="package" name="package">
+                    <option value="">Select a package</option>
+                    <option>Hourly (₹2,500/hr)</option>
+                    <option>Half Day (₹8,500)</option>
+                    <option>Full Day (₹14,999)</option>
+                    <option>Podcast Studio (₹5,999)</option>
+                    <option>Custom / Not Sure</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="shoot-date">Preferred Date</label>
+                  <input class="form-input" type="date" id="shoot-date" name="shoot_date" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="team-size">Team Size</label>
+                  <select class="form-select" id="team-size" name="team_size">
+                    <option value="">Select size</option>
+                    <option>Just me (1–2)</option>
+                    <option>Small (3–5)</option>
+                    <option>Medium (6–10)</option>
+                    <option>Large (10+)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sets">Sets of Interest</label>
+                <select class="form-select" id="sets" name="sets">
+                  <option value="">Choose a set</option>
+                  <option>Minimal Living Space</option>
+                  <option>Earthy Editorial Corner</option>
+                  <option>Soft Daylight Set</option>
+                  <option>Modern Luxury Set</option>
+                  <option>Neutral Product Setup</option>
+                  <option>Creative Podcast Studio</option>
+                  <option>Multiple / Not Sure</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Tell Us About Your Vision</label>
+                <textarea class="form-textarea" id="message" name="message" placeholder="Brief description of your shoot concept, moodboard inspiration, or any special requirements..."></textarea>
+              </div>
+
+              <div class="submit-area">
+                <button type="submit" class="btn btn-primary submit-btn">Send Enquiry</button>
+                <p class="form-note">We'll get back to you within 24 hours. No spam, ever.</p>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section-sm map-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="label">Find Us</p>
+          <h2 class="display-sm">Visit the <em>Studio</em></h2>
+        </div>
+        <div class="map-placeholder fade-up delay-1">
+          📍 Studio 4B, Mehrauli-Gurgaon Road, New Delhi
+        </div>
+        <p class="body-md mt-2 fade-up delay-2">Ample parking available. 5 mins from MG Road Metro Station. <a href="https://maps.google.com" target="_blank" style="color:var(--clay)">Open in Google Maps →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sets.html">Sets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#">Fashion Shoots</a>
+            <a href="#">Product Photography</a>
+            <a href="#">Podcast Studio</a>
+            <a href="#">Corporate Shoots</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+          </div>
+          <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

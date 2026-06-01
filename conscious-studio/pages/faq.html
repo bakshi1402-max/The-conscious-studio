@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frequently asked questions about The Conscious Studio — bookings, equipment, policies and more." />
+  <title>FAQ — The Conscious Studio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .faq-section { background: var(--ivory); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: flex-start;
+    }
+
+    .faq-sidebar {
+      position: sticky;
+      top: 8rem;
+    }
+    .faq-sidebar .label { margin-bottom: 1rem; }
+    .faq-sidebar h2 { font-size: clamp(2rem,3.5vw,3rem); margin-bottom: 1.5rem; line-height: 1.15; }
+    .faq-sidebar p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2.5rem; }
+
+    .faq-cats { display: flex; flex-direction: column; gap: 0.6rem; }
+    .faq-cat {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: var(--transition);
+      background: none;
+      text-align: left;
+      border: 1.5px solid transparent;
+    }
+    .faq-cat:hover { background: var(--warm-grey); color: var(--text-dark); }
+    .faq-cat.active {
+      background: var(--white);
+      color: var(--text-dark);
+      border-color: var(--warm-grey);
+      box-shadow: var(--shadow-sm);
+      font-weight: 500;
+    }
+
+    .faq-main {}
+    .faq-group { margin-bottom: 3rem; }
+    .faq-group-title {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1.5px solid var(--warm-grey);
+    }
+
+    /* Still need CTA */
+    .faq-cta {
+      background: var(--warm-grey);
+      border-radius: var(--radius-xl);
+      padding: 5rem;
+      text-align: center;
+      margin: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .faq-cta h2 { font-size: clamp(2rem,3.5vw,3rem); margin-bottom: 1rem; }
+    .faq-cta p { color: var(--text-mid); max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.98rem; line-height: 1.8; }
+
+    @media (max-width: 960px) {
+      .faq-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .faq-sidebar { position: static; }
+      .faq-cats { flex-direction: row; flex-wrap: wrap; }
+      .faq-cta { margin: 0; border-radius: var(--radius-md); padding: 3.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sets.html">Sets</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html" class="active">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sets.html">Sets</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <div class="blob blob-sage" style="width:300px;height:300px;top:-60px;right:-40px;position:absolute;"></div>
+      <div class="container">
+        <p class="label fade-up">Got Questions?</p>
+        <h1 class="display-lg fade-up delay-1">We Have <em>Answers</em></h1>
+        <p class="fade-up delay-2">Everything you need to know about booking, sets, policies, and more.</p>
+      </div>
+    </div>
+
+    <section class="section faq-section">
+      <div class="container">
+        <div class="faq-layout">
+
+          <!-- Sidebar -->
+          <div class="faq-sidebar fade-up">
+            <p class="label">Categories</p>
+            <h2>Browse by <em>Topic</em></h2>
+            <p>Can't find what you're looking for? Reach out directly and our team will get back to you within 24 hours.</p>
+            <div class="faq-cats">
+              <button class="faq-cat active">All Questions</button>
+              <button class="faq-cat">Booking</button>
+              <button class="faq-cat">Studio & Sets</button>
+              <button class="faq-cat">Equipment</button>
+              <button class="faq-cat">Policies</button>
+              <button class="faq-cat">Podcast</button>
+            </div>
+            <div class="mt-3">
+              <a href="contact.html" class="btn btn-primary">Ask a Question</a>
+            </div>
+          </div>
+
+          <!-- Accordion -->
+          <div class="faq-main">
+
+            <!-- Booking Group -->
+            <div class="faq-group fade-up">
+              <div class="faq-group-title">Booking & Scheduling</div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>What is included in a standard booking?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Every booking includes access to your selected sets, a changing room, Wi-Fi, and basic lighting equipment. Half Day and Full Day packages also include props library access, a production assistant, and refreshments. Refer to our <a href="pricing.html" style="color:var(--clay)">Pricing page</a> for a full feature breakdown per package.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>How do I confirm and pay for my booking?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Once you submit an enquiry through our Contact page, our team will reach out within 24 hours to confirm availability and share a booking confirmation link. A 50% advance is required to secure your slot, with the remaining balance due on the day of the session.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can I book a studio tour before my session?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Absolutely! We encourage new clients to schedule a walkthrough — either in person or via a virtual video call — before their first booking. This helps us understand your vision and ensures you're selecting the right sets and package. Just mention it in your enquiry.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can I book after-hours or on weekends?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Yes, we do accommodate after-hours and weekend bookings based on availability. An additional after-hours surcharge of ₹1,000/hour applies for sessions outside our standard hours (Monday–Saturday, 9am–7pm). Please enquire in advance to check availability.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Studio & Sets Group -->
+            <div class="faq-group fade-up">
+              <div class="faq-group-title">Studio & Sets</div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can we bring our own props and décor?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Absolutely — you're welcome to bring your own props, furniture, plants, and any styling elements that support your creative vision. We only ask that fragile items are handled with care, and any major furniture moves are discussed with our team in advance.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can the sets be customised for our shoot?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Yes! Our sets are designed to be flexible. Furniture can be rearranged, backdrops swapped, and props adjusted to suit your moodboard. We also offer a Custom Set Styling add-on where our team will pre-style a set to your references before your session begins.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>How many people can be on set at one time?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Our studio comfortably accommodates teams of up to 12–15 people across the space, including crew, talent, and brand team. For larger productions, please let us know in advance so we can plan the space accordingly.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Is parking available at the studio?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Yes, we have dedicated parking for up to 6 vehicles adjacent to the studio. For larger crews, additional street parking is available nearby. We can share detailed directions and parking guidance upon booking confirmation.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equipment Group -->
+            <div class="faq-group fade-up">
+              <div class="faq-group-title">Equipment & Gear</div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Is photography equipment included?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Lighting equipment (strobes, continuous LEDs, reflectors, and modifiers) is included with all packages. Camera bodies and lenses are not included — clients are expected to bring their own photography gear. We can recommend trusted rental partners if needed.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>What podcast equipment is available?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    The podcast studio is equipped with Shure SM7B microphones (up to 4), a professional audio interface, acoustic treatment panels, a 4K multi-camera video setup with green screen option, studio monitors, and LED lighting with adjustable colour temperature. All equipment is set up and ready for you.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can we connect our own equipment to the studio's systems?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Yes. We have multiple power outlets, lighting mounts, and connectivity ports throughout the studio. HDMI, USB-C, and XLR connectivity is available. Please inform our team in advance if you require specific rigging or technical setups.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Policies Group -->
+            <div class="faq-group fade-up">
+              <div class="faq-group-title">Policies & Logistics</div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>What is the cancellation and rescheduling policy?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Cancellations made more than 72 hours before your session receive a full refund of the advance payment. Cancellations within 72 hours forfeit 50% of the advance. Rescheduling (subject to availability) is permitted once at no extra charge if requested at least 48 hours before the session.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Are food and beverages allowed in the studio?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Light refreshments are allowed in the lounge and break areas. We kindly ask that food and beverages are kept away from the set areas and equipment to prevent accidental spills or staining. Half Day and Full Day bookings include catered refreshments.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>Can we use the studio for commercial shoots and ad films?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    Yes — the studio is fully licensed for commercial production, including ad films, brand campaigns, OTT content, and editorial features. No additional licensing fees apply. Please declare the nature of your production during the booking process.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <h3>What happens if I accidentally damage something?</h3>
+                  <div class="accordion-icon"></div>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    We understand accidents happen. Minor wear and tear is covered under our standard booking. Significant damage to equipment or set elements will be assessed and a damage fee may apply. We recommend informing our team immediately if something occurs during your session.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still have questions CTA -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="faq-cta fade-up">
+          <div class="blob blob-clay" style="width:250px;height:250px;top:-60px;right:-60px;opacity:0.2;"></div>
+          <p class="label">Still Curious?</p>
+          <h2>Talk to Our <em>Team</em></h2>
+          <p>Our team is happy to answer any specific questions about your upcoming shoot, set requirements, or production needs.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Send a Message</a>
+            <a href="tel:+919876543210" class="btn btn-outline">Call Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sets.html">Sets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#">Fashion Shoots</a>
+            <a href="#">Product Photography</a>
+            <a href="#">Podcast Studio</a>
+            <a href="#">Corporate Shoots</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+          </div>
+          <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.querySelectorAll('.faq-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.faq-cat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Studio pricing packages — hourly, half day, full day, and podcast sessions." />
+  <title>Pricing — The Conscious Studio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .pricing-section { background: var(--ivory); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem 3rem;
+      background: var(--warm-grey);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      color: var(--text-mid);
+    }
+    .pricing-note strong {
+      color: var(--text-dark);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      font-family: var(--font-serif);
+    }
+
+    /* Comparison Table */
+    .compare-section { background: var(--warm-grey); border-radius: var(--radius-xl); padding: 5rem; margin: 0 2rem; }
+    .compare-header { text-align: center; margin-bottom: 3.5rem; }
+    .compare-header h2 { font-size: clamp(2rem,3.5vw,3rem); margin-bottom: 0.8rem; }
+    .compare-header p { color: var(--text-mid); font-size: 0.95rem; }
+
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th, .compare-table td {
+      padding: 1.1rem 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .compare-table th {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      border-bottom: 2px solid var(--warm-grey);
+      background: var(--ivory);
+      padding: 1.4rem 1.5rem;
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table td:first-child { text-align: left; color: var(--text-mid); font-size: 0.9rem; }
+    .compare-table tr:nth-child(even) td { background: rgba(247,244,239,0.5); }
+    .compare-table tr { border-bottom: 1px solid rgba(44,42,39,0.06); }
+    .check-yes { color: var(--sage); font-size: 1rem; font-weight: 600; }
+    .check-no { color: var(--text-soft); font-size: 1rem; }
+    .check-plus { color: var(--clay); font-size: 0.8rem; font-weight: 500; }
+
+    .compare-table th.featured-col { background: var(--text-dark); color: var(--clay); }
+    .compare-table td.featured-col { background: rgba(44,42,39,0.04); font-weight: 500; }
+
+    /* Add-ons */
+    .addons-section { background: var(--ivory); }
+    .addons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .addon-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .addon-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .addon-info h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .addon-info p { font-size: 0.82rem; color: var(--text-mid); }
+    .addon-price {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--clay);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* Guarantee strip */
+    .guarantee-strip {
+      background: var(--text-dark);
+      color: var(--ivory);
+      border-radius: var(--radius-xl);
+      margin: 0 2rem;
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .guarantee-strip h3 {
+      font-size: 1.8rem;
+      color: var(--ivory);
+      margin-bottom: 0.4rem;
+    }
+    .guarantee-strip p { color: rgba(247,244,239,0.6); font-size: 0.9rem; }
+
+    @media (max-width: 1100px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-section { margin: 0; border-radius: var(--radius-md); padding: 3rem 2rem; }
+      .guarantee-strip { margin: 0; border-radius: var(--radius-md); padding: 3rem 2rem; }
+    }
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .addons-grid { grid-template-columns: 1fr; }
+      .compare-table { font-size: 0.78rem; }
+      .compare-table th, .compare-table td { padding: 0.8rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sets.html">Sets</a></li>
+          <li><a href="pricing.html" class="active">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sets.html">Sets</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <div class="blob blob-clay" style="width:350px;height:350px;top:-80px;right:-60px;position:absolute;"></div>
+      <div class="container">
+        <p class="label fade-up">Studio Packages</p>
+        <h1 class="display-lg fade-up delay-1">Transparent, <em>Simple</em> Pricing</h1>
+        <p class="fade-up delay-2">Choose the package that fits your creative session — no hidden fees, no surprises.</p>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <section class="section pricing-section">
+      <div class="container">
+        <div class="pricing-grid">
+
+          <!-- Hourly -->
+          <div class="pricing-card fade-up delay-1">
+            <div class="pricing-name">Hourly</div>
+            <div class="pricing-price"><sup>₹</sup>2,500<span>/hr</span></div>
+            <div class="pricing-desc">Perfect for quick product shots, headshots, or testing a set.</div>
+            <div class="pricing-features">
+              <div class="pricing-feature">Access to 1 set</div>
+              <div class="pricing-feature">Basic lighting rig</div>
+              <div class="pricing-feature">Changing room access</div>
+              <div class="pricing-feature">Wi-Fi included</div>
+              <div class="pricing-feature">1 stylist on call</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Book Now</a>
+          </div>
+
+          <!-- Half Day -->
+          <div class="pricing-card fade-up delay-2">
+            <div class="pricing-name">Half Day</div>
+            <div class="pricing-price"><sup>₹</sup>8,500<span>/4 hrs</span></div>
+            <div class="pricing-desc">Ideal for editorial shoots, lookbooks, and brand content days.</div>
+            <div class="pricing-features">
+              <div class="pricing-feature">Access to 2 sets</div>
+              <div class="pricing-feature">Full lighting kit</div>
+              <div class="pricing-feature">Props library access</div>
+              <div class="pricing-feature">Changing room & lounge</div>
+              <div class="pricing-feature">Wi-Fi & refreshments</div>
+              <div class="pricing-feature">1 production assistant</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Book Now</a>
+          </div>
+
+          <!-- Full Day — Featured -->
+          <div class="pricing-card featured fade-up delay-3">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-name">Full Day</div>
+            <div class="pricing-price"><sup>₹</sup>14,999<span>/8 hrs</span></div>
+            <div class="pricing-desc">The complete studio experience for campaigns, lookbooks, and big productions.</div>
+            <div class="pricing-features">
+              <div class="pricing-feature">Access to all 5 photo sets</div>
+              <div class="pricing-feature">Premium lighting rigs</div>
+              <div class="pricing-feature">Full props library</div>
+              <div class="pricing-feature">Makeup & changing rooms</div>
+              <div class="pricing-feature">Dedicated coordinator</div>
+              <div class="pricing-feature">Catered refreshments</div>
+              <div class="pricing-feature">BTS photo coverage</div>
+            </div>
+            <a href="contact.html" class="btn btn-sage">Book Now</a>
+          </div>
+
+          <!-- Podcast -->
+          <div class="pricing-card fade-up delay-4">
+            <div class="pricing-name">Podcast</div>
+            <div class="pricing-price"><sup>₹</sup>5,999<span>/3 hrs</span></div>
+            <div class="pricing-desc">Fully equipped podcast recording session with video and audio production.</div>
+            <div class="pricing-features">
+              <div class="pricing-feature">Podcast studio access</div>
+              <div class="pricing-feature">4K multi-cam setup</div>
+              <div class="pricing-feature">Shure SM7B mics</div>
+              <div class="pricing-feature">Live audio monitoring</div>
+              <div class="pricing-feature">Basic post mix file</div>
+              <div class="pricing-feature">Up to 4 participants</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Book Now</a>
+          </div>
+
+        </div>
+
+        <div class="pricing-note fade-up">
+          <strong>Custom Packages for Brands & Agencies</strong>
+          Recurring shoots, multi-day campaigns, and agency retainer packages are available on request. Contact us to discuss a bespoke arrangement tailored to your production calendar.
+          &nbsp;<a href="contact.html" style="color:var(--clay);font-weight:500;">Get in touch →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="compare-section fade-up">
+          <div class="compare-header">
+            <p class="label">Quick Compare</p>
+            <h2>What's Included in Each Plan</h2>
+            <p>An at-a-glance guide to help you choose the right package.</p>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Hourly</th>
+                  <th>Half Day</th>
+                  <th class="featured-col">Full Day</th>
+                  <th>Podcast</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Number of sets</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td class="featured-col">All 5</td>
+                  <td>Podcast only</td>
+                </tr>
+                <tr>
+                  <td>Duration</td>
+                  <td>1 hr min</td>
+                  <td>4 hours</td>
+                  <td class="featured-col">8 hours</td>
+                  <td>3 hours</td>
+                </tr>
+                <tr>
+                  <td>Lighting kit</td>
+                  <td><span class="check-plus">Basic</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td class="featured-col"><span class="check-yes">✓ Premium</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Props library</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td class="featured-col"><span class="check-yes">✓</span></td>
+                  <td><span class="check-no">—</span></td>
+                </tr>
+                <tr>
+                  <td>Changing room</td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td class="featured-col"><span class="check-yes">✓</span></td>
+                  <td><span class="check-no">—</span></td>
+                </tr>
+                <tr>
+                  <td>Makeup station</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-plus">+add-on</span></td>
+                  <td class="featured-col"><span class="check-yes">✓</span></td>
+                  <td><span class="check-no">—</span></td>
+                </tr>
+                <tr>
+                  <td>Production assistant</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td class="featured-col"><span class="check-yes">✓ Dedicated</span></td>
+                  <td><span class="check-no">—</span></td>
+                </tr>
+                <tr>
+                  <td>Refreshments</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td class="featured-col"><span class="check-yes">✓ Catered</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Podcast recording</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-no">—</span></td>
+                  <td class="featured-col"><span class="check-plus">+add-on</span></td>
+                  <td><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>BTS photography</td>
+                  <td><span class="check-no">—</span></td>
+                  <td><span class="check-no">—</span></td>
+                  <td class="featured-col"><span class="check-yes">✓</span></td>
+                  <td><span class="check-no">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-ons -->
+    <section class="section addons-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="label">Optional Extras</p>
+          <h2 class="display-md">Enhance Your <em>Session</em></h2>
+          <div class="divider"></div>
+          <p>Add-on services available for all packages, subject to availability.</p>
+        </div>
+        <div class="addons-grid">
+          <div class="addon-card fade-up delay-1">
+            <div class="addon-info">
+              <h3>Makeup Artist</h3>
+              <p>Professional MUA for your models or team.</p>
+            </div>
+            <div class="addon-price">₹2,000</div>
+          </div>
+          <div class="addon-card fade-up delay-2">
+            <div class="addon-info">
+              <h3>Stylist Assistance</h3>
+              <p>Wardrobe and set styling support for your shoot.</p>
+            </div>
+            <div class="addon-price">₹1,500</div>
+          </div>
+          <div class="addon-card fade-up delay-3">
+            <div class="addon-info">
+              <h3>Podcast Add-on</h3>
+              <p>Include the podcast studio in any photography booking.</p>
+            </div>
+            <div class="addon-price">₹3,500</div>
+          </div>
+          <div class="addon-card fade-up delay-1">
+            <div class="addon-info">
+              <h3>Extended Hours</h3>
+              <p>Extend your session beyond the booked package duration.</p>
+            </div>
+            <div class="addon-price">₹2,000<span style="font-size:0.8rem;color:var(--text-soft)">/hr</span></div>
+          </div>
+          <div class="addon-card fade-up delay-2">
+            <div class="addon-info">
+              <h3>Custom Set Styling</h3>
+              <p>Let our team pre-style a set to your mood board.</p>
+            </div>
+            <div class="addon-price">₹3,000</div>
+          </div>
+          <div class="addon-card fade-up delay-3">
+            <div class="addon-info">
+              <h3>BTS Photography</h3>
+              <p>Behind-the-scenes documentation of your full session.</p>
+            </div>
+            <div class="addon-price">₹2,500</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="guarantee-strip fade-up">
+          <div>
+            <h3>Our Promise to You</h3>
+            <p>If you're not satisfied with your studio experience, we'll work with you to make it right. That's our commitment to every creator who walks through our doors.</p>
+          </div>
+          <a href="contact.html" class="btn btn-sage" style="flex-shrink:0">Book Your Session</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sets.html">Sets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Packages</h4>
+          <div class="footer-links">
+            <a href="pricing.html">Hourly</a>
+            <a href="pricing.html">Half Day</a>
+            <a href="pricing.html">Full Day</a>
+            <a href="pricing.html">Podcast Studio</a>
+            <a href="contact.html">Custom Package</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+          </div>
+          <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

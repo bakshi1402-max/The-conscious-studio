@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Conscious Studio — Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact." />
+  <meta name="keywords" content="photography studio, podcast studio, creative space, branding shoots, fashion photography" />
+  <title>The Conscious Studio — Spaces Designed For Modern Storytelling</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Home-specific styles ── */
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .hero-left {}
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background: var(--clay);
+    }
+    .hero-eyebrow span {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .hero-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(3.2rem, 6.5vw, 6.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+    }
+    .hero-heading em {
+      font-style: italic;
+      color: var(--clay);
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      max-width: 460px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      margin-top: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--text-soft);
+    }
+    .scroll-text {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* Hero Right — Image Collage */
+    .hero-right {
+      position: relative;
+      height: 580px;
+    }
+
+    .hero-img-main {
+      position: absolute;
+      top: 0; right: 0;
+      width: 75%;
+      height: 78%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .hero-img-secondary {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 50%;
+      height: 52%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hero-img-accent {
+      position: absolute;
+      bottom: 14%;
+      right: 5%;
+      width: 28%;
+      height: 30%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hero-float-tag {
+      position: absolute;
+      top: 42%;
+      left: -12%;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      min-width: 160px;
+      z-index: 3;
+    }
+    .hero-float-tag .label { font-size: 0.6rem; margin-bottom: 0.4rem; }
+    .hero-float-tag p {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-dark);
+    }
+
+    /* About Preview */
+    .about-preview {
+      background: var(--warm-grey);
+      border-radius: var(--radius-xl);
+      padding: 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin: 0 2rem;
+    }
+    .about-preview-img {
+      height: 460px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .about-preview-right .label { margin-bottom: 1rem; }
+    .about-preview-right h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: 1.5rem;
+    }
+    .about-preview-right p {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    /* Services */
+    .services-section { background: var(--ivory); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.8rem;
+      transition: var(--transition);
+      cursor: default;
+      border: 1.5px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clay), var(--sage));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover {
+      border-color: var(--warm-grey);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+    .service-card p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* Sets Preview */
+    .sets-preview { background: var(--ivory); }
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .set-preview-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .set-preview-card:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); }
+    .set-preview-img {
+      width: 100%;
+      height: 340px;
+    }
+    .set-preview-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem;
+      background: linear-gradient(0deg, rgba(44,42,39,0.75) 0%, transparent 100%);
+      color: var(--ivory);
+    }
+    .set-preview-info h3 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .set-preview-info p { font-size: 0.8rem; opacity: 0.75; }
+
+    /* Podcast Highlight */
+    .podcast-section {
+      background: var(--text-dark);
+      color: var(--ivory);
+      border-radius: var(--radius-xl);
+      margin: 0 2rem;
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .podcast-blob1 {
+      position: absolute; top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: var(--clay); opacity: 0.08; border-radius: 50%; filter: blur(60px);
+    }
+    .podcast-blob2 {
+      position: absolute; bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      background: var(--lavender); opacity: 0.08; border-radius: 50%; filter: blur(60px);
+    }
+    .podcast-left .label { color: var(--clay); }
+    .podcast-left h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--ivory);
+      margin: 1rem 0 1.5rem;
+      line-height: 1.15;
+    }
+    .podcast-left p {
+      color: rgba(247,244,239,0.65);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .podcast-right-img {
+      height: 420px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #3a3835 0%, #4a4845 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .podcast-right-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(207,175,155,0.15) 100%);
+    }
+    .podcast-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .podcast-feature {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: rgba(247,244,239,0.7);
+    }
+    .podcast-feature-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+      flex-shrink: 0;
+    }
+
+    /* Stats */
+    .stats-section { background: var(--warm-grey); border-radius: var(--radius-xl); margin: 0 2rem; }
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide-x: 1px solid var(--warm-grey);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 4rem 2rem;
+      border-right: 1px solid rgba(44,42,39,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* Testimonial */
+    .testimonial-section { background: var(--ivory); }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 6rem;
+      line-height: 0;
+      color: var(--clay);
+      opacity: 0.4;
+      position: absolute;
+      top: 2.5rem;
+      left: 3rem;
+    }
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-top: 1.5rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.88rem; font-weight: 500; }
+    .author-role { font-size: 0.78rem; color: var(--text-soft); }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--beige) 0%, var(--lavender) 100%);
+      border-radius: var(--radius-xl);
+      margin: 0 2rem;
+      padding: 6rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner h2 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 1.2rem;
+    }
+    .cta-banner p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .hero-content { gap: 3rem; }
+      .hero-right { height: 460px; }
+      .about-preview { grid-template-columns: 1fr; padding: 3.5rem; gap: 3rem; }
+      .about-preview-img { height: 340px; }
+      .podcast-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 3rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-top: 1px solid rgba(44,42,39,0.08); }
+      .stat-item:last-child { border-top: 1px solid rgba(44,42,39,0.08); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-right { height: 360px; }
+      .hero-float-tag { display: none; }
+      .sets-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .about-preview, .podcast-section, .stats-section, .cta-banner { margin: 0; border-radius: var(--radius-md); }
+      .cta-banner { padding: 4rem 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+      .sets-preview .sets-grid { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/sets.html">Sets</a></li>
+          <li><a href="pages/pricing.html">Pricing</a></li>
+          <li><a href="pages/faq.html">FAQ</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="pages/contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" aria-label="Toggle menu" role="button" tabindex="0">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="pages/about.html">About</a>
+    <a href="pages/sets.html">Sets</a>
+    <a href="pages/pricing.html">Pricing</a>
+    <a href="pages/faq.html">FAQ</a>
+    <a href="pages/contact.html">Contact</a>
+    <a href="pages/contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <!-- ── Hero Section ── -->
+    <section class="hero" aria-label="Hero">
+      <!-- Background blobs -->
+      <div class="hero-bg">
+        <div class="blob blob-sage" style="width:500px;height:500px;top:-100px;right:-100px;"></div>
+        <div class="blob blob-lavender" style="width:350px;height:350px;bottom:-50px;left:-50px;"></div>
+        <div class="blob blob-clay" style="width:250px;height:250px;top:30%;left:40%;"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <!-- Left -->
+          <div class="hero-left">
+            <div class="hero-eyebrow fade-up">
+              <div class="hero-eyebrow-line"></div>
+              <span>New Delhi, India</span>
+            </div>
+
+            <h1 class="hero-heading fade-up delay-1">
+              Spaces Designed<br>For <em>Modern</em><br>Storytelling
+            </h1>
+
+            <p class="hero-sub fade-up delay-2 hero-tagline">
+              Thoughtfully curated photography and podcast spaces crafted for creators, brands, and conversations that leave a lasting impact.
+            </p>
+
+            <div class="hero-cta fade-up delay-3">
+              <a href="pages/contact.html" class="btn btn-primary">Book a Session</a>
+              <a href="pages/sets.html" class="btn btn-outline">Explore Our Sets</a>
+            </div>
+
+            <div class="hero-scroll fade-up delay-4">
+              <div class="scroll-line"></div>
+              <span class="scroll-text">Scroll to explore</span>
+            </div>
+          </div>
+
+          <!-- Right — Image Collage -->
+          <div class="hero-right fade-in delay-2">
+            <div class="hero-img-main img-placeholder alt1"></div>
+            <div class="hero-img-secondary img-placeholder alt2"></div>
+            <div class="hero-img-accent img-placeholder alt3"></div>
+            <div class="hero-float-tag">
+              <p class="label">Studio Spaces</p>
+              <p>6+ Curated Sets</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About Preview ── -->
+    <section class="section" aria-label="About preview">
+      <div class="container">
+        <div class="about-preview">
+          <div class="about-preview-img img-placeholder alt4 fade-in"></div>
+          <div class="about-preview-right">
+            <p class="label fade-up">Our Philosophy</p>
+            <h2 class="fade-up delay-1">Where Vision Meets <em>Space</em></h2>
+            <p class="fade-up delay-2">
+              At The Conscious Studio, we create thoughtfully curated spaces designed for modern storytelling. With a refined and minimal aesthetic, the studio brings together versatile photography sets and a dedicated podcast environment crafted for creators, brands, and conversations that leave a lasting impact.
+            </p>
+            <div class="check-list fade-up delay-3">
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <span>Premium, light-filled studio environments</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <span>Versatile sets for any creative vision</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <span>Professional equipment & styled props</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <span>Dedicated creative support team</span>
+              </div>
+            </div>
+            <a href="pages/about.html" class="btn btn-primary mt-3 fade-up delay-4">Learn Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Services ── -->
+    <section class="section services-section" aria-label="Services">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="label">What We Offer</p>
+          <h2 class="display-md">Crafted For Every <em>Creative</em> Vision</h2>
+          <div class="divider"></div>
+          <p>From intimate editorial sessions to large-scale campaign productions, our versatile studio accommodates every creative need.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon" style="background:var(--lavender);">👗</div>
+            <h3>Fashion & Editorial</h3>
+            <p>Runway-ready sets with editorial lighting for fashion brands and magazines.</p>
+          </div>
+          <div class="service-card fade-up delay-2">
+            <div class="service-icon" style="background:var(--sage);">📦</div>
+            <h3>E-Commerce & Product</h3>
+            <p>Clean, conversion-optimised product photography with seamless backdrops.</p>
+          </div>
+          <div class="service-card fade-up delay-3">
+            <div class="service-icon" style="background:var(--beige);">🌸</div>
+            <h3>Ethnic & Festive</h3>
+            <p>Culturally rich, warmly styled sets for ethnic wear and festive campaigns.</p>
+          </div>
+          <div class="service-card fade-up delay-4">
+            <div class="service-icon" style="background:var(--clay);">💼</div>
+            <h3>Branding & Corporate</h3>
+            <p>Professional, polished sets for headshots, team photos, and brand stories.</p>
+          </div>
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon" style="background:var(--warm-grey);">📸</div>
+            <h3>Lifestyle & Social Media</h3>
+            <p>Scroll-stopping aesthetic content for influencers and lifestyle brands.</p>
+          </div>
+          <div class="service-card fade-up delay-2">
+            <div class="service-icon" style="background:var(--lavender);">🎙️</div>
+            <h3>Podcast & Interview</h3>
+            <p>Acoustically designed spaces for impactful audio and video podcasts.</p>
+          </div>
+          <div class="service-card fade-up delay-3">
+            <div class="service-icon" style="background:var(--sage);">🎬</div>
+            <h3>Cinematic Video & Reels</h3>
+            <p>Motion-ready environments for reels, shorts, and cinematic productions.</p>
+          </div>
+          <div class="service-card fade-up delay-4">
+            <div class="service-icon" style="background:var(--beige);">🎞️</div>
+            <h3>Ad Films & Campaigns</h3>
+            <p>Full-service campaign production support with versatile set options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sets Preview ── -->
+    <section class="section sets-preview" aria-label="Studio sets preview">
+      <div class="container">
+        <div class="flex-between mb-3">
+          <div class="section-header fade-up" style="margin-bottom:0">
+            <p class="label">Our Spaces</p>
+            <h2 class="display-md">Explore Our <em>Sets</em></h2>
+          </div>
+          <a href="pages/sets.html" class="btn btn-outline fade-up">View All Sets</a>
+        </div>
+
+        <div class="sets-grid">
+          <div class="set-preview-card fade-up delay-1">
+            <div class="set-preview-img img-placeholder alt1"></div>
+            <div class="set-preview-info">
+              <h3>Minimal Living Space</h3>
+              <p>Airy, editorial, versatile</p>
+            </div>
+          </div>
+          <div class="set-preview-card fade-up delay-2">
+            <div class="set-preview-img img-placeholder alt3"></div>
+            <div class="set-preview-info">
+              <h3>Earthy Editorial Corner</h3>
+              <p>Warm textures, rich tones</p>
+            </div>
+          </div>
+          <div class="set-preview-card fade-up delay-3">
+            <div class="set-preview-img img-placeholder alt4"></div>
+            <div class="set-preview-info">
+              <h3>Soft Daylight Set</h3>
+              <p>Natural light, dreamy mood</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Podcast Highlight ── -->
+    <section class="section" aria-label="Podcast studio">
+      <div class="container">
+        <div class="podcast-section">
+          <div class="podcast-blob1"></div>
+          <div class="podcast-blob2"></div>
+
+          <div class="podcast-left">
+            <p class="label">Podcast Studio</p>
+            <h2>Your Story Deserves to be <em>Heard</em></h2>
+            <p>A premium, acoustically tuned environment designed for interviews, branded podcasts, and conversations that captivate audiences.</p>
+
+            <div class="podcast-features mb-3">
+              <div class="podcast-feature"><div class="podcast-feature-dot"></div>Professional condenser microphones</div>
+              <div class="podcast-feature"><div class="podcast-feature-dot"></div>Multi-camera 4K video setup</div>
+              <div class="podcast-feature"><div class="podcast-feature-dot"></div>Acoustic treatment & soundproofing</div>
+              <div class="podcast-feature"><div class="podcast-feature-dot"></div>Warm, conversational atmosphere</div>
+              <div class="podcast-feature"><div class="podcast-feature-dot"></div>Branded set customisation available</div>
+            </div>
+
+            <a href="pages/contact.html" class="btn btn-sage">Book Podcast Studio</a>
+          </div>
+
+          <div class="podcast-right-img fade-in"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Stats ── -->
+    <section class="section-sm" aria-label="Studio stats">
+      <div class="container">
+        <div class="stats-section">
+          <div class="stats-inner">
+            <div class="stat-item">
+              <div class="stat-num" data-target="500" data-suffix="+">0+</div>
+              <div class="stat-lbl">Happy Clients</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="6" data-suffix="">0</div>
+              <div class="stat-lbl">Curated Sets</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="1200" data-suffix="+">0+</div>
+              <div class="stat-lbl">Sessions Hosted</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="4" data-suffix=" yrs">0</div>
+              <div class="stat-lbl">Years of Excellence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Testimonials ── -->
+    <section class="section testimonial-section" aria-label="Testimonials">
+      <div class="container">
+        <div class="section-header center text-center fade-up">
+          <p class="label">Client Love</p>
+          <h2 class="display-md">What Creators Say</h2>
+          <div class="divider center"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="testimonial-card fade-up delay-1">
+            <div class="quote-mark">"</div>
+            <p class="testimonial-text">The Conscious Studio completely transformed how I present my brand. The sets are gorgeous and the team is incredibly supportive.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar img-placeholder" style="border-radius:50%"></div>
+              <div>
+                <p class="author-name">Ananya Sharma</p>
+                <p class="author-role">Fashion Blogger & Influencer</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card fade-up delay-2">
+            <div class="quote-mark">"</div>
+            <p class="testimonial-text">We shoot all our campaign content here. The minimal aesthetic is exactly what our brand needs — clean, luxurious, and effortless.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar img-placeholder alt2" style="border-radius:50%"></div>
+              <div>
+                <p class="author-name">Rohan Mehta</p>
+                <p class="author-role">Creative Director, Label ŌROS</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card fade-up delay-3">
+            <div class="quote-mark">"</div>
+            <p class="testimonial-text">The podcast setup is world-class. The acoustics, lighting, and overall vibe made our interview show look and sound phenomenal.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar img-placeholder alt3" style="border-radius:50%"></div>
+              <div>
+                <p class="author-name">Priya Kapoor</p>
+                <p class="author-role">Podcast Host, Mindful Minutes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA Banner ── -->
+    <section class="section-sm" aria-label="Call to action">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="blob blob-clay" style="width:300px;height:300px;top:-80px;right:-80px;opacity:0.2;"></div>
+          <p class="label fade-up">Ready to Create?</p>
+          <h2 class="display-lg fade-up delay-1">Let's Make Something <em>Memorable</em></h2>
+          <p class="fade-up delay-2">Whether it's your next fashion campaign, podcast episode, or brand photoshoot — our studio is ready for you.</p>
+          <div class="cta-buttons fade-up delay-3">
+            <a href="pages/contact.html" class="btn btn-primary">Book a Session</a>
+            <a href="pages/pricing.html" class="btn btn-outline">View Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="pages/about.html">About</a>
+            <a href="pages/sets.html">Sets</a>
+            <a href="pages/pricing.html">Pricing</a>
+            <a href="pages/faq.html">FAQ</a>
+            <a href="pages/contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#">Fashion Shoots</a>
+            <a href="#">Product Photography</a>
+            <a href="#">Podcast Studio</a>
+            <a href="#">Corporate Shoots</a>
+            <a href="#">Campaign Content</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+            <a href="#">Mon–Sat, 9am – 7pm</a>
+          </div>
+          <a href="pages/contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

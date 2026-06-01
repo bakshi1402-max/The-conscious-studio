@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore our curated studio sets — from minimal living spaces to creative podcast studios." />
+  <title>Sets — The Conscious Studio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+      justify-content: center;
+    }
+    .filter-tab {
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--warm-grey);
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: var(--transition);
+      background: none;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--text-dark);
+      color: var(--ivory);
+      border-color: var(--text-dark);
+    }
+
+    /* Sets Cards */
+    .sets-list { display: flex; flex-direction: column; gap: 5rem; }
+
+    .set-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .set-card:hover { box-shadow: var(--shadow-lg); }
+    .set-card.reverse { direction: rtl; }
+    .set-card.reverse > * { direction: ltr; }
+
+    .set-card-img {
+      height: 520px;
+    }
+    .set-card-body { padding: 4rem; }
+    .set-card.reverse .set-card-body { padding: 4rem 3rem 4rem 5rem; }
+
+    .set-number {
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: var(--clay);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .set-card-body .label { margin-bottom: 0.8rem; }
+    .set-card-body h2 {
+      font-size: clamp(1.8rem,3vw,2.6rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .set-desc {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .set-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .set-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+    }
+    .set-feature::before {
+      content: '·';
+      font-size: 1.2rem;
+      color: var(--clay);
+    }
+
+    .set-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Podcast Studio Special Section */
+    .podcast-studio-section {
+      background: var(--text-dark);
+      border-radius: var(--radius-xl);
+      margin: 5rem 0 0;
+      padding: 6rem;
+      position: relative;
+      overflow: hidden;
+      color: var(--ivory);
+    }
+    .podcast-studio-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .podcast-studio-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .ps-img-1 { height: 280px; border-radius: var(--radius-md); grid-column: span 2; }
+    .ps-img-2, .ps-img-3 { height: 180px; border-radius: var(--radius-md); }
+
+    .podcast-studio-info .label { color: var(--clay); margin-bottom: 1rem; }
+    .podcast-studio-info h2 {
+      font-size: clamp(2rem,3.5vw,3rem);
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+    }
+    .podcast-studio-info p {
+      color: rgba(247,244,239,0.65);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .ps-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .ps-spec {
+      background: rgba(247,244,239,0.06);
+      border: 1px solid rgba(247,244,239,0.08);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+    }
+    .ps-spec-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.4);
+      margin-bottom: 0.4rem;
+    }
+    .ps-spec-value { font-size: 0.9rem; color: var(--ivory); }
+
+    .podcast-blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+
+    @media (max-width: 1024px) {
+      .set-card { grid-template-columns: 1fr; }
+      .set-card.reverse { direction: ltr; }
+      .set-card-img { height: 360px; }
+      .set-card-body { padding: 3rem; }
+      .set-card.reverse .set-card-body { padding: 3rem; }
+      .podcast-studio-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .podcast-studio-section { padding: 4rem 3rem; }
+    }
+    @media (max-width: 768px) {
+      .ps-specs { grid-template-columns: 1fr; }
+      .set-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sets.html" class="active">Sets</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sets.html">Sets</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <div class="blob blob-lavender" style="width:380px;height:380px;bottom:-100px;left:-60px;position:absolute;"></div>
+      <div class="container">
+        <p class="label fade-up">Studio Spaces</p>
+        <h1 class="display-lg fade-up delay-1">Six Sets. <em>Endless</em> Stories.</h1>
+        <p class="fade-up delay-2">Each space is thoughtfully designed to support a distinct creative vision — choose yours, and create something extraordinary.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filter -->
+        <div class="filter-tabs fade-up">
+          <button class="filter-tab active">All Sets</button>
+          <button class="filter-tab">Photography</button>
+          <button class="filter-tab">Fashion</button>
+          <button class="filter-tab">Editorial</button>
+          <button class="filter-tab">Product</button>
+          <button class="filter-tab">Podcast</button>
+        </div>
+
+        <div class="sets-list">
+
+          <!-- Set 1 -->
+          <article class="set-card fade-up">
+            <div class="set-card-img img-placeholder alt1"></div>
+            <div class="set-card-body">
+              <div class="set-number">01</div>
+              <p class="label">Photography Set</p>
+              <h2>Minimal Living <em>Space</em></h2>
+              <p class="set-desc">A serene, airy environment defined by clean lines, neutral tones, and carefully curated furniture pieces. Ideal for brands seeking an editorial, aspirational aesthetic.</p>
+              <div class="set-features">
+                <div class="set-feature">Large sofa & armchair</div>
+                <div class="set-feature">Soft ivory walls</div>
+                <div class="set-feature">Modular shelving unit</div>
+                <div class="set-feature">Natural plant accents</div>
+                <div class="set-feature">Diffused lighting</div>
+                <div class="set-feature">1000+ sq ft space</div>
+              </div>
+              <div class="set-tags">
+                <span class="tag tag-sage">Fashion</span>
+                <span class="tag tag-lavender">Lifestyle</span>
+                <span class="tag tag-beige">Branding</span>
+                <span class="tag tag-clay">Editorial</span>
+              </div>
+              <a href="contact.html" class="btn btn-primary">Book This Set</a>
+            </div>
+          </article>
+
+          <!-- Set 2 -->
+          <article class="set-card reverse fade-up">
+            <div class="set-card-img img-placeholder alt4"></div>
+            <div class="set-card-body">
+              <div class="set-number">02</div>
+              <p class="label">Editorial Set</p>
+              <h2>Earthy Editorial <em>Corner</em></h2>
+              <p class="set-desc">Warm clay tones, rattan textures, terracotta accents, and wooden elements create a deeply tactile, story-rich environment. Perfect for ethnic, bohemian, and artisanal brands.</p>
+              <div class="set-features">
+                <div class="set-feature">Terracotta & clay palette</div>
+                <div class="set-feature">Rattan furniture</div>
+                <div class="set-feature">Woven wall hangings</div>
+                <div class="set-feature">Vintage prop library</div>
+                <div class="set-feature">Warm tungsten lighting</div>
+                <div class="set-feature">Custom backdrops</div>
+              </div>
+              <div class="set-tags">
+                <span class="tag tag-clay">Ethnic Wear</span>
+                <span class="tag tag-beige">Festive</span>
+                <span class="tag tag-sage">Artisan Brands</span>
+              </div>
+              <a href="contact.html" class="btn btn-primary">Book This Set</a>
+            </div>
+          </article>
+
+          <!-- Set 3 -->
+          <article class="set-card fade-up">
+            <div class="set-card-img img-placeholder alt3"></div>
+            <div class="set-card-body">
+              <div class="set-number">03</div>
+              <p class="label">Lifestyle Set</p>
+              <h2>Soft Daylight <em>Set</em></h2>
+              <p class="set-desc">Flooded with soft, diffused natural-feeling light, this set is a haven for skincare, beauty, and wellness brands. The dreamy, ethereal quality of this space makes every image glow.</p>
+              <div class="set-features">
+                <div class="set-feature">Soft white & blush tones</div>
+                <div class="set-feature">Floor-to-ceiling drapes</div>
+                <div class="set-feature">Vanity dressing table</div>
+                <div class="set-feature">Floral arrangement props</div>
+                <div class="set-feature">Daylight-simulating LEDs</div>
+                <div class="set-feature">Bed & linen setup</div>
+              </div>
+              <div class="set-tags">
+                <span class="tag tag-lavender">Beauty</span>
+                <span class="tag tag-sage">Wellness</span>
+                <span class="tag tag-beige">Social Media</span>
+              </div>
+              <a href="contact.html" class="btn btn-primary">Book This Set</a>
+            </div>
+          </article>
+
+          <!-- Set 4 -->
+          <article class="set-card reverse fade-up">
+            <div class="set-card-img img-placeholder alt2"></div>
+            <div class="set-card-body">
+              <div class="set-number">04</div>
+              <p class="label">Luxury Set</p>
+              <h2>Modern Luxury <em>Set</em></h2>
+              <p class="set-desc">Marble surfaces, brass fixtures, velvet upholstery, and dramatic lighting — this set speaks the language of premium, high-fashion brands and luxury lifestyle content.</p>
+              <div class="set-features">
+                <div class="set-feature">Marble table & surfaces</div>
+                <div class="set-feature">Velvet seating</div>
+                <div class="set-feature">Brass accents</div>
+                <div class="set-feature">Dramatic ceiling lights</div>
+                <div class="set-feature">Premium props library</div>
+                <div class="set-feature">Deep colour palette</div>
+              </div>
+              <div class="set-tags">
+                <span class="tag tag-clay">Luxury Fashion</span>
+                <span class="tag tag-lavender">Premium Brands</span>
+                <span class="tag tag-sage">Corporate</span>
+              </div>
+              <a href="contact.html" class="btn btn-primary">Book This Set</a>
+            </div>
+          </article>
+
+          <!-- Set 5 -->
+          <article class="set-card fade-up">
+            <div class="set-card-img img-placeholder" style="background:linear-gradient(135deg,#e8e6e1,#f7f4ef)"></div>
+            <div class="set-card-body">
+              <div class="set-number">05</div>
+              <p class="label">Product Set</p>
+              <h2>Neutral Product <em>Setup</em></h2>
+              <p class="set-desc">A clean, infinitely versatile product photography environment with seamless paper rolls in 12 colours, a lightbox station, and a turntable for 360° product shots.</p>
+              <div class="set-features">
+                <div class="set-feature">12 seamless backdrops</div>
+                <div class="set-feature">Lightbox station</div>
+                <div class="set-feature">360° turntable</div>
+                <div class="set-feature">Adjustable stands</div>
+                <div class="set-feature">Macro-ready setup</div>
+                <div class="set-feature">Reflector boards</div>
+              </div>
+              <div class="set-tags">
+                <span class="tag tag-beige">E-Commerce</span>
+                <span class="tag tag-sage">Product Brands</span>
+                <span class="tag tag-clay">Food & Beverage</span>
+              </div>
+              <a href="contact.html" class="btn btn-primary">Book This Set</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Podcast Studio Special Section -->
+        <div class="podcast-studio-section fade-up">
+          <div class="podcast-blob" style="width:300px;height:300px;top:-60px;right:-60px;background:var(--clay);opacity:0.07;"></div>
+          <div class="podcast-blob" style="width:200px;height:200px;bottom:-40px;left:-20px;background:var(--lavender);opacity:0.07;"></div>
+
+          <div class="podcast-studio-inner">
+            <div class="podcast-studio-imgs">
+              <div class="ps-img-1 img-placeholder" style="background:linear-gradient(135deg,#3a3835,#4a4845)"></div>
+              <div class="ps-img-2 img-placeholder alt4"></div>
+              <div class="ps-img-3 img-placeholder alt3"></div>
+            </div>
+
+            <div class="podcast-studio-info">
+              <p class="label">Set 06</p>
+              <h2>Creative Podcast <em>Studio</em></h2>
+              <p>Our acoustically designed podcast suite combines warm aesthetics with professional-grade audio and video technology — creating the perfect environment for conversations that captivate.</p>
+
+              <div class="ps-specs">
+                <div class="ps-spec">
+                  <div class="ps-spec-label">Audio</div>
+                  <div class="ps-spec-value">Shure SM7B Microphones</div>
+                </div>
+                <div class="ps-spec">
+                  <div class="ps-spec-label">Video</div>
+                  <div class="ps-spec-value">4K Multi-Camera Setup</div>
+                </div>
+                <div class="ps-spec">
+                  <div class="ps-spec-label">Acoustics</div>
+                  <div class="ps-spec-value">Treated Panels, Low RT60</div>
+                </div>
+                <div class="ps-spec">
+                  <div class="ps-spec-label">Capacity</div>
+                  <div class="ps-spec-value">Host + 3 Guests</div>
+                </div>
+              </div>
+
+              <div class="set-tags" style="margin-bottom:2rem">
+                <span class="tag tag-clay">Podcasts</span>
+                <span class="tag tag-sage">Interviews</span>
+                <span class="tag tag-lavender">Branded Content</span>
+              </div>
+
+              <a href="contact.html" class="btn btn-sage">Book Podcast Studio</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-banner" style="background:linear-gradient(135deg,var(--beige),var(--lavender))">
+          <p class="label fade-up">Can't Decide?</p>
+          <h2 class="display-md fade-up delay-1">Mix & Match <em>Sets</em></h2>
+          <p class="fade-up delay-2">Combine multiple sets in a single booking for half-day or full-day sessions — perfect for multi-scene campaigns and lookbooks.</p>
+          <div class="cta-buttons fade-up delay-3">
+            <a href="contact.html" class="btn btn-primary">Talk to Our Team</a>
+            <a href="pricing.html" class="btn btn-outline">View Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sets.html">Sets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Our Sets</h4>
+          <div class="footer-links">
+            <a href="sets.html">Minimal Living Space</a>
+            <a href="sets.html">Earthy Editorial Corner</a>
+            <a href="sets.html">Soft Daylight Set</a>
+            <a href="sets.html">Modern Luxury Set</a>
+            <a href="sets.html">Podcast Studio</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+          </div>
+          <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Filter tabs interaction
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

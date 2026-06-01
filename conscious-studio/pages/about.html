@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About The Conscious Studio — Our story, philosophy, and the team behind the spaces." />
+  <title>About — The Conscious Studio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-intro-img {
+      height: 580px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .about-intro-text .label { margin-bottom: 1rem; }
+    .about-intro-text h2 {
+      font-size: clamp(2.5rem,5vw,4rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .about-intro-text p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Philosophy */
+    .philosophy-section {
+      background: var(--warm-grey);
+      border-radius: var(--radius-xl);
+      margin: 0 2rem;
+      padding: 6rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .philosophy-header { text-align: center; max-width: 640px; margin: 0 auto 5rem; }
+    .philosophy-header h2 { font-size: clamp(2.2rem,4vw,3.5rem); margin-bottom: 1rem; }
+    .philosophy-header p { color: var(--text-mid); font-size: 1rem; line-height: 1.8; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .value-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .value-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .value-card p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.75; }
+
+    /* Why Choose Us */
+    .why-section { background: var(--ivory); }
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .why-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .why-number {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: var(--clay);
+      font-weight: 300;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .why-text h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .why-text p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.75; }
+
+    /* Timeline / Process */
+    .process-section {
+      background: var(--text-dark);
+      border-radius: var(--radius-xl);
+      margin: 0 2rem;
+      padding: 6rem 5rem;
+      color: var(--ivory);
+    }
+    .process-header { margin-bottom: 4rem; }
+    .process-header .label { color: var(--clay); margin-bottom: 1rem; }
+    .process-header h2 { color: var(--ivory); font-size: clamp(2.2rem,4vw,3.5rem); }
+
+    .process-steps { display: flex; flex-direction: column; }
+    .process-step-dark {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(247,244,239,0.08);
+    }
+    .process-step-dark:last-child { border-bottom: none; }
+    .step-n {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--clay);
+      opacity: 0.5;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 80px;
+    }
+    .step-c { flex: 1; }
+    .step-c h3 { font-size: 1.5rem; color: var(--ivory); margin-bottom: 0.6rem; }
+    .step-c p { font-size: 0.9rem; color: rgba(247,244,239,0.6); line-height: 1.8; }
+
+    /* Team */
+    .team-section { background: var(--ivory); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .team-photo { height: 280px; }
+    .team-info { padding: 1.8rem; }
+    .team-name { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .team-role { font-size: 0.78rem; color: var(--text-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .team-bio { font-size: 0.84rem; color: var(--text-mid); line-height: 1.7; }
+
+    @media (max-width: 1024px) {
+      .about-intro { grid-template-columns: 1fr; gap: 3rem; }
+      .about-intro-img { height: 400px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .philosophy-section, .process-section { margin: 0; border-radius: var(--radius-md); padding: 4rem 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">The <span>Conscious</span> Studio</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="sets.html">Sets</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="contact.html" class="btn btn-book">Book Now</a>
+          <div class="nav-toggle" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sets.html">Sets</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+  </div>
+
+  <main>
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="blob blob-sage" style="width:400px;height:400px;top:-100px;right:-80px;position:absolute;"></div>
+      <div class="container">
+        <p class="label fade-up">Our Story</p>
+        <h1 class="display-lg fade-up delay-1">Conscious by <em>Design</em></h1>
+        <p class="fade-up delay-2">A studio born from the belief that beautiful spaces inspire better stories.</p>
+      </div>
+    </div>
+
+    <!-- About Intro -->
+    <section class="section">
+      <div class="container">
+        <div class="about-intro">
+          <div class="about-intro-img img-placeholder alt3 fade-in"></div>
+          <div class="about-intro-text">
+            <p class="label fade-up">Who We Are</p>
+            <h2 class="fade-up delay-1">Built For the Modern <em>Creator</em></h2>
+            <p class="fade-up delay-2">The Conscious Studio was founded with a singular vision — to create spaces where creativity is uncompromised. We believe that your environment shapes your output, and that a beautifully curated studio can be the catalyst for your best work.</p>
+            <p class="fade-up delay-3">Located in the heart of New Delhi, our studio features six distinctive sets, a dedicated podcast suite, and a creative team passionate about supporting every aspect of your production.</p>
+            <div class="divider fade-up delay-4"></div>
+            <p class="fade-up delay-4" style="font-family:var(--font-serif);font-size:1.15rem;font-style:italic;color:var(--text-mid);">"We don't just offer space — we offer an experience crafted to elevate your creative process."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="philosophy-section">
+          <div class="philosophy-header fade-up">
+            <p class="label">Our Pillars</p>
+            <h2>The Values That Guide Us</h2>
+            <p>Every decision at The Conscious Studio is rooted in three core beliefs that shape how we design, operate, and serve our community.</p>
+          </div>
+          <div class="values-grid">
+            <div class="value-card fade-up delay-1">
+              <div class="value-icon">✦</div>
+              <h3>Intentional Design</h3>
+              <p>Every element of our studio is chosen with purpose — from the lighting angles to the texture of each set's surfaces. Nothing is accidental.</p>
+            </div>
+            <div class="value-card fade-up delay-2">
+              <div class="value-icon">◯</div>
+              <h3>Creator First</h3>
+              <p>Our spaces adapt to your vision, not the other way around. We listen deeply, support generously, and celebrate every creative endeavour.</p>
+            </div>
+            <div class="value-card fade-up delay-3">
+              <div class="value-icon">❋</div>
+              <h3>Conscious Curation</h3>
+              <p>Quality over quantity — in our sets, our materials, our partnerships, and the experiences we craft for every single session.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section why-section">
+      <div class="container">
+        <div class="section-header center text-center fade-up">
+          <p class="label">Why Us</p>
+          <h2 class="display-md">The Studio That <em>Understands</em> You</h2>
+          <div class="divider center"></div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card fade-up delay-1">
+            <div class="why-number">01</div>
+            <div class="why-text">
+              <h3>Premium Aesthetic Sets</h3>
+              <p>Six carefully styled environments, each with a distinct personality and mood — from airy minimal to warm earthy editorial.</p>
+            </div>
+          </div>
+          <div class="why-card fade-up delay-2">
+            <div class="why-number">02</div>
+            <div class="why-text">
+              <h3>Professional Equipment</h3>
+              <p>High-end lighting rigs, reflectors, modifiers, and a fully equipped podcast suite available with every booking.</p>
+            </div>
+          </div>
+          <div class="why-card fade-up delay-3">
+            <div class="why-number">03</div>
+            <div class="why-text">
+              <h3>Flexible Booking Options</h3>
+              <p>Book by the hour, half day, or full day — with custom packages available for brands and ongoing production teams.</p>
+            </div>
+          </div>
+          <div class="why-card fade-up delay-4">
+            <div class="why-number">04</div>
+            <div class="why-text">
+              <h3>Dedicated Creative Support</h3>
+              <p>Our in-house team is available to assist with set styling, logistics coordination, and production planning.</p>
+            </div>
+          </div>
+          <div class="why-card fade-up delay-1">
+            <div class="why-number">05</div>
+            <div class="why-text">
+              <h3>Fully Customisable Sets</h3>
+              <p>Bring your own props, rearrange furniture, switch backdrops — we welcome your vision and support your creative freedom.</p>
+            </div>
+          </div>
+          <div class="why-card fade-up delay-2">
+            <div class="why-number">06</div>
+            <div class="why-text">
+              <h3>Central & Accessible Location</h3>
+              <p>Conveniently located in New Delhi with ample parking, easy access, and a welcoming studio environment for your whole team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process / Timeline -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="process-section">
+          <div class="process-header fade-up">
+            <p class="label">How It Works</p>
+            <h2>Your Journey With Us</h2>
+          </div>
+          <div class="process-steps">
+            <div class="process-step-dark fade-up delay-1">
+              <div class="step-n">01</div>
+              <div class="step-c">
+                <h3>Discover & Enquire</h3>
+                <p>Browse our sets, explore our packages, and reach out via the contact form or phone. Tell us about your vision, your team size, and your ideal shoot date.</p>
+              </div>
+            </div>
+            <div class="process-step-dark fade-up delay-2">
+              <div class="step-n">02</div>
+              <div class="step-c">
+                <h3>Consultation & Planning</h3>
+                <p>Our creative team schedules a walkthrough (in-person or virtual) to understand your requirements and help you select the perfect set combination.</p>
+              </div>
+            </div>
+            <div class="process-step-dark fade-up delay-3">
+              <div class="step-n">03</div>
+              <div class="step-c">
+                <h3>Confirm & Prepare</h3>
+                <p>Finalise your booking, receive a detailed studio guide, and get ready to create. We prep the sets, lighting, and any custom requirements in advance.</p>
+              </div>
+            </div>
+            <div class="process-step-dark fade-up delay-4">
+              <div class="step-n">04</div>
+              <div class="step-c">
+                <h3>Shoot & Create</h3>
+                <p>Arrive, settle in, and let your creativity flow. Our team is on-hand throughout your session to ensure everything runs perfectly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section team-section">
+      <div class="container">
+        <div class="section-header center text-center fade-up">
+          <p class="label">The People</p>
+          <h2 class="display-md">Meet Our <em>Team</em></h2>
+          <div class="divider center"></div>
+          <p>Passionate creatives who live and breathe visual storytelling.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card fade-up delay-1">
+            <div class="team-photo img-placeholder alt1"></div>
+            <div class="team-info">
+              <div class="team-name">Meera Kapoor</div>
+              <div class="team-role">Founder & Creative Director</div>
+              <div class="team-bio">With 10+ years in editorial and commercial photography, Meera built The Conscious Studio to give creators the environment they deserve.</div>
+            </div>
+          </div>
+          <div class="team-card fade-up delay-2">
+            <div class="team-photo img-placeholder alt3"></div>
+            <div class="team-info">
+              <div class="team-name">Arjun Tiwari</div>
+              <div class="team-role">Head of Production & Sets</div>
+              <div class="team-bio">A set designer and art director, Arjun ensures every space feels intentional, immersive, and ready to inspire the moment you walk in.</div>
+            </div>
+          </div>
+          <div class="team-card fade-up delay-3">
+            <div class="team-photo img-placeholder alt2"></div>
+            <div class="team-info">
+              <div class="team-name">Sneha Bose</div>
+              <div class="team-role">Podcast Studio Manager</div>
+              <div class="team-bio">A sound engineer and audio specialist, Sneha runs our podcast suite with technical precision and a warm creative eye.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">The <span>Conscious</span> Studio</div>
+          <p class="footer-desc">Thoughtfully curated photography and podcast spaces for creators, brands, and conversations that leave a lasting impact.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sets.html">Sets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#">Fashion Shoots</a>
+            <a href="#">Product Photography</a>
+            <a href="#">Podcast Studio</a>
+            <a href="#">Corporate Shoots</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="#">studio@theconscious.in</a>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">New Delhi, India</a>
+          </div>
+          <a href="contact.html" class="btn btn-book mt-2">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Conscious Studio. All rights reserved.</p>
+        <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
